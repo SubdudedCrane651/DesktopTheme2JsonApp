@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;   // <-- required for File.ReadAllLines
+using System.IO;
 using DesktopTheme2JsonApp.Models;
 
 namespace DesktopTheme2JsonApp
@@ -11,7 +11,7 @@ namespace DesktopTheme2JsonApp
 
         public ThemeParser(string filePath)
         {
-            lines = File.ReadAllLines(filePath).ToList();
+            lines = new List<string>(File.ReadAllLines(filePath));
         }
 
         public ThemeModel ToModel()

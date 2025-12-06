@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using Microsoft.Win32;
 using Microsoft.WindowsAPICodePack.Dialogs;
+using DesktopTheme2JsonApp.Models;
 
 namespace DesktopTheme2JsonApp
 {
@@ -16,7 +17,6 @@ namespace DesktopTheme2JsonApp
 
         private void BtnBrowseTheme_Click(object sender, RoutedEventArgs e)
         {
-            // WPF version (recommended for your converter)
             var openDialog = new Microsoft.Win32.OpenFileDialog
             {
                 Filter = "Theme Files (*.theme;*.desktoptheme;*.deskthemepack)|*.theme;*.desktoptheme;*.deskthemepack"
@@ -52,14 +52,14 @@ namespace DesktopTheme2JsonApp
                 string outputFolder = TxtOutputFolder.Text;
 
                 string themeFile = selectedFile;
+                string[] extraImages = null;
 
-                // Handle .deskthemepack (CAB archive)
+                // Handle .deskthemepack
                 if (Path.GetExtension(selectedFile).Equals(".deskthemepack", StringComparison.OrdinalIgnoreCase))
                 {
                     string tempFolder = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
                     Directory.CreateDirectory(tempFolder);
 
-                    // Use expand.exe to extract CAB contents
                     var process = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
                     {
                         FileName = "expand",
@@ -76,12 +76,16 @@ namespace DesktopTheme2JsonApp
                             "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
+
+                    string backgroundDir = Path.Combine(tempFolder, "DesktopBackground");
+                    if (Directory.Exists(backgroundDir))
+                        extraImages = Directory.GetFiles(backgroundDir, "*.jpg", SearchOption.AllDirectories);
                 }
 
                 var parser = new ThemeParser(themeFile);
                 var model = parser.ToModel();
 
-                ThemeExporter.Export(model, outputFolder, themeFile);
+                ThemeExporter.Export(model, outputFolder, themeFile, extraImages);
 
                 System.Windows.MessageBox.Show("Theme exported successfully!", "Success",
                     MessageBoxButton.OK, MessageBoxImage.Information);
