@@ -1,30 +1,52 @@
-﻿using System.IO;
+﻿using System;
 using System.Collections.Generic;
+using System.IO;   // <-- required for File.ReadAllLines
+using DesktopTheme2JsonApp.Models;
 
-public class ThemeParser
+namespace DesktopTheme2JsonApp
 {
-    private readonly Dictionary<string, string> values = new();
-
-    public ThemeParser(string filePath)
+    public class ThemeParser
     {
-        foreach (var line in File.ReadAllLines(filePath))
+        private readonly List<string> lines;
+
+        public ThemeParser(string filePath)
         {
-            if (line.Contains("="))
-            {
-                var parts = line.Split('=', 2);
-                values[parts[0].Trim()] = parts[1].Trim();
-            }
+            lines = File.ReadAllLines(filePath).ToList();
         }
-    }
 
-    public ThemeModel ToModel()
-    {
-        return new ThemeModel
+        public ThemeModel ToModel()
         {
-            DisplayName = values.TryGetValue("DisplayName", out var name) ? name : "Untitled",
-            Wallpaper = values.TryGetValue("Wallpaper", out var wp) ? wp : null,
-            AccentColor = values.TryGetValue("ColorStyle", out var color) ? color : "#0078D7",
-            IsDarkMode = values.TryGetValue("ThemeMode", out var mode) && mode.Equals("Dark", StringComparison.OrdinalIgnoreCase)
-        };
+            var model = new ThemeModel();
+
+            foreach (var line in lines)
+            {
+                if (!line.Contains("=")) continue;
+                var parts = line.Split('=', 2);
+                var key = parts[0].Trim();
+                var value = parts[1].Trim();
+
+                switch (key)
+                {
+                    case "DisplayName":
+                        model.DisplayName = value;
+                        break;
+                    case "ColorStyle":
+                        model.AccentColor = value;
+                        break;
+                    case "ThemeMode":
+                        model.IsDarkMode = value.Equals("Dark", StringComparison.OrdinalIgnoreCase);
+                        break;
+                    case "Wallpaper":
+                        model.Wallpapers.Add(value);
+                        break;
+                    default:
+                        if (key.StartsWith("Item", StringComparison.OrdinalIgnoreCase))
+                            model.Wallpapers.Add(value);
+                        break;
+                }
+            }
+
+            return model;
+        }
     }
 }

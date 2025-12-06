@@ -81,7 +81,7 @@ namespace DesktopTheme2JsonApp
                 var parser = new ThemeParser(themeFile);
                 var model = parser.ToModel();
 
-                ThemeExporter.Export(model, outputFolder);
+                ThemeExporter.Export(model, outputFolder, themeFile);
 
                 System.Windows.MessageBox.Show("Theme exported successfully!", "Success",
                     MessageBoxButton.OK, MessageBoxImage.Information);

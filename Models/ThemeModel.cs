@@ -1,7 +1,12 @@
-﻿public class ThemeModel
+﻿using System.Collections.Generic;
+
+namespace DesktopTheme2JsonApp.Models
 {
-    public string DisplayName { get; set; }
-    public string Wallpaper { get; set; }   // relative path
-    public string AccentColor { get; set; } // hex string
-    public bool IsDarkMode { get; set; }
+    public class ThemeModel
+    {
+        public string DisplayName { get; set; }
+        public List<string> Wallpapers { get; set; } = new();
+        public string AccentColor { get; set; }
+        public bool IsDarkMode { get; set; }
+    }
 }
