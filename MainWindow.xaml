@@ -1,0 +1,36 @@
+﻿<Window x:Class="DesktopTheme2JsonApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Windows Theme Converter"
+        Height="250" Width="500"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Theme file selection -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <Label Content="Theme File:" Width="80" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtThemeFile" Width="300" IsReadOnly="True" Margin="0,0,10,0"/>
+            <Button x:Name="BtnBrowseTheme" Content="Browse..." Width="80" Click="BtnBrowseTheme_Click"/>
+        </StackPanel>
+
+        <!-- Output folder selection -->
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0,0,0,10">
+            <Label Content="Output Folder:" Width="80" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtOutputFolder" Width="300" IsReadOnly="True" Margin="0,0,10,0"/>
+            <Button x:Name="BtnBrowseFolder" Content="Browse..." Width="80" Click="BtnBrowseFolder_Click"/>
+        </StackPanel>
+
+        <!-- Convert button -->
+        <StackPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button x:Name="BtnConvert" Content="Convert to JSON + ZIP"
+                    Width="200" Height="40"
+                    Click="BtnConvert_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
