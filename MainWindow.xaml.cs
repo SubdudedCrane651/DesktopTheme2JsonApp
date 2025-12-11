@@ -5,6 +5,7 @@ using System.Windows;
 using Microsoft.Win32;
 using Microsoft.WindowsAPICodePack.Dialogs;
 using DesktopTheme2JsonApp.Models;
+using DesktopTheme2JsonApp.Services;
 
 namespace DesktopTheme2JsonApp
 {
