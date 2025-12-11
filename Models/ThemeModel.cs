@@ -4,7 +4,10 @@
     {
         public string DisplayName { get; set; }
         public List<string> Wallpapers { get; set; } = new();
-        public List<string> Icons { get; set; } = new();   // ✅ new property
+
+        // ✅ Dictionary: desktop item name -> icon path
+        public Dictionary<string, string> Icons { get; set; } = new();
+
         public string AccentColor { get; set; }
         public bool IsDarkMode { get; set; }
     }

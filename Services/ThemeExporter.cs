@@ -4,7 +4,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Text.Json;
 using DesktopTheme2JsonApp.Models;
-using DesktopTheme2JsonApp.Services; // ✅ bring in ThemeIconExtractor
+using DesktopTheme2JsonApp.Services;
 
 namespace DesktopTheme2JsonApp
 {
@@ -56,21 +56,9 @@ namespace DesktopTheme2JsonApp
 
             model.Wallpapers = resolvedWallpapers;
 
-            // ✅ Desktop Icons: scan the theme file’s directory for .ico files
+            // ✅ Desktop Icons via ThemeIconExtractor
             string iconsDir = Path.Combine(themeFolder, "icons");
-            Directory.CreateDirectory(iconsDir);
-
-            var resolvedIcons = new List<string>();
-            string baseDirIcons = Path.GetDirectoryName(themeFilePath);
-
-            foreach (var icoFile in Directory.GetFiles(baseDirIcons, "*.ico"))
-            {
-                string destFile = Path.Combine(iconsDir, Path.GetFileName(icoFile));
-                File.Copy(icoFile, destFile, true);
-                resolvedIcons.Add(Path.Combine("icons", Path.GetFileName(icoFile)));
-            }
-
-            model.Icons = resolvedIcons;
+            model.Icons = ThemeIconExtractor.ExtractIcons(themeFilePath, iconsDir);
 
             // JSON
             string jsonPath = Path.Combine(themeFolder, "theme.json");
@@ -83,4 +71,3 @@ namespace DesktopTheme2JsonApp
         }
     }
 }
-
